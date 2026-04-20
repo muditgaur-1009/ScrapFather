@@ -1,0 +1,33 @@
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: scrapfather-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+    # After first `docker compose up -d`, pull the models the agents use:
+    #   docker exec -it scrapfather-ollama ollama pull llama3.2:3b
+    #   docker exec -it scrapfather-ollama ollama pull nomic-embed-text
+
+  searxng:
+    image: searxng/searxng:latest
+    container_name: scrapfather-searxng
+    ports:
+      - "8888:8080"
+    volumes:
+      - ./infra/searxng:/etc/searxng:rw
+    environment:
+      - BASE_URL=http://localhost:8888/
+      - INSTANCE_NAME=scrapfather
+    restart: unless-stopped
+    cap_drop:
+      - ALL
+    cap_add:
+      - CHOWN
+      - SETGID
+      - SETUID
+
+volumes:
+  ollama_data:

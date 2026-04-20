@@ -1,0 +1,50 @@
+# Minimal SearXNG config for ScrapFather.
+# The key change from the default is `formats: [html, json]` so the agents
+# can call `/search?format=json`.
+use_default_settings: true
+
+general:
+  instance_name: "ScrapFather"
+  privacypolicy_url: false
+  donation_url: false
+  contact_url: false
+  enable_metrics: false
+
+search:
+  safe_search: 0
+  autocomplete: ""
+  default_lang: "en"
+  formats:
+    - html
+    - json
+
+server:
+  # NOTE: override this with a long random string before exposing publicly.
+  secret_key: "scrapfather-dev-secret-change-me"
+  limiter: false
+  image_proxy: false
+  http_protocol_version: "1.0"
+  method: "GET"
+
+ui:
+  static_use_hash: true
+
+outgoing:
+  request_timeout: 10.0
+  max_request_timeout: 15.0
+  pool_connections: 100
+  pool_maxsize: 20
+
+engines:
+  - name: wikipedia
+    disabled: false
+  - name: duckduckgo
+    disabled: false
+  - name: bing
+    disabled: false
+  - name: google
+    disabled: false
+  - name: arxiv
+    disabled: false
+  - name: github
+    disabled: false

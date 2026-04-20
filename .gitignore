@@ -1,0 +1,37 @@
+# data
+data/
+*.db
+*.db-journal
+*.db-shm
+*.db-wal
+
+# python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# node
+node_modules/
+.next/
+out/
+.turbo/
+.pnpm-store/
+
+# env
+.env
+.env.local
+.env.*.local
+
+# editors
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
